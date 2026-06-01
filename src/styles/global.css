@@ -1,0 +1,194 @@
+:root {
+  --bg0: #050816;
+  --bg1: #0b1120;
+  --bg2: #111827;
+
+  --cyan: #00ffff;
+  --blue: #3b82f6;
+  --violet: #8b5cf6;
+
+  --text: rgba(226, 232, 240, 0.92);
+  --muted: rgba(226, 232, 240, 0.68);
+
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 700px at 10% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(139, 92, 246, 0.14), transparent 52%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 255, 255, 0.65), rgba(139, 92, 246, 0.55));
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Neon/glow helpers */
+.ns-glow {
+  text-shadow:
+    0 0 14px rgba(0, 255, 255, 0.25),
+    0 0 38px rgba(139, 92, 246, 0.18);
+}
+
+.ns-border {
+  border: 1px solid rgba(0, 255, 255, 0.28);
+  box-shadow: 0 0 26px rgba(0, 255, 255, 0.16);
+}
+
+/* Glass card */
+.ns-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Fade-in on scroll - used by JS IntersectionObserver */
+.ns-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.ns-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating glow animation */
+@keyframes ns-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ns-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ns-scan {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(220px);
+    opacity: 0;
+  }
+}
+
+@keyframes ns-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+/* Button hover scaling */
+.ns-btn {
+  transform: translateZ(0);
+  transition: transform 160ms ease, box-shadow 220ms ease, border-color 220ms ease,
+    background 220ms ease;
+}
+
+.ns-btn:hover {
+  transform: scale(1.03);
+}
+
+/* Layout utilities replacing Tailwind-like utilities */
+.ns-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.ns-pad-lg { padding: 64px 18px; }
+.ns-narrow { max-width: 720px; }
+.ns-medium { max-width: 880px; }
+
+.ns-heading-lg { font-size: 28px; font-weight: 800; margin: 0 0 8px; }
+.ns-muted { color: rgba(226,232,240,0.66); margin-top: 8px; }
+.ns-small-muted { color: rgba(226,232,240,0.55); margin-top: 8px; font-size: 12px }
+
+.ns-layout-footer {
+  position: relative; z-index: 10; margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.10);
+  backdrop-filter: blur(8px);
+}
+
+.ns-footer-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .ns-footer-grid { grid-template-columns: repeat(3,1fr); } }
+.ns-footer-title { font-size: 16px; font-weight: 800; }
+.ns-footer-sub { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.ns-footer-links { display:flex; flex-direction:column; gap:8px; }
+.ns-footer-link { color: rgba(226,232,240,0.72); transition: color 160ms ease; }
+.ns-footer-link:hover { color: rgba(226,232,240,0.95); }
+
+.ns-status-card { padding: 12px; border-radius: 16px; }
+.ns-flex-between { display:flex; align-items:center; justify-content:space-between }
+.ns-status-indicator { display:inline-flex; align-items:center; gap:8px; color: rgba(52,211,153,0.95); font-weight:800 }
+.ns-dot { width:10px; height:10px; border-radius:50%; display:inline-block }
+.ns-dot-emerald { background: #10b981; box-shadow: 0 0 18px rgba(16,185,129,0.18) }
+
+.ns-fallback { min-height: 100vh; background: #000; }
+

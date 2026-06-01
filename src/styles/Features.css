@@ -1,0 +1,62 @@
+/* Features section */
+
+/* Custom scrollbar */
+.ns-terminal ::-webkit-scrollbar,
+.ns-feed::-webkit-scrollbar,
+.ns-feature-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.ns-feed::-webkit-scrollbar-track,
+.ns-feature-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.ns-feed::-webkit-scrollbar-thumb,
+.ns-feature-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 255, 255, 0.45), rgba(139, 92, 246, 0.35));
+  border-radius: 999px;
+  border: 2px solid rgba(5, 8, 22, 0.9);
+}
+
+.ns-card {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Glowing animated background element */
+.ns-features-bg {
+  position: absolute;
+  inset: -30px -30px auto -30px;
+  height: 220px;
+  background: radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 75% 15%, rgba(139, 92, 246, 0.16), transparent 50%);
+  filter: blur(8px);
+  opacity: 0.7;
+  animation: nsGlowDrift 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nsGlowDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, 12px, 0); }
+}
+
+.ns-stat-card.is-visible {
+  opacity: 1;
+}
+
+/* Ensure features section spacing matches other sections */
+.ns-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 18px;
+}
+
+.ns-section h2 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+

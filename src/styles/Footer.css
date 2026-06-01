@@ -1,0 +1,39 @@
+/* Footer */
+
+.ns-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 36px 18px;
+  background: rgba(0, 0, 0, 0.15);
+  margin-top: 40px;
+}
+
+.ns-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .ns-footer-inner {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.ns-footer h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.ns-footer a {
+  display: inline-block;
+  margin: 6px 0;
+  color: rgba(226, 232, 240, 0.66);
+  transition: color 180ms ease;
+}
+
+.ns-footer a:hover {
+  color: rgba(226, 232, 240, 0.92);
+}
+
